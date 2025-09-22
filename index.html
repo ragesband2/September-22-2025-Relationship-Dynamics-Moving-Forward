@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Dynamics Table</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+        
+        .phrase-cell {
+            cursor: pointer;
+            position: relative;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .image-container {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-container img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 8px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+            to { box-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+        }
+        
+        .color-change {
+            filter: hue-rotate(180deg) saturate(200%);
+            transition: filter 2s ease;
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .voice-indicator.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="voice-indicator" id="voiceIndicator">Speaking...</div>
+    
+    <div class="container">
+        <h1>Relationship Dynamics & Moving Forward</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Concept</th>
+                    <th>Phrase</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Past Relationship</td>
+                    <td class="phrase-cell" data-text="Iwan na si ex adultery">Iwan na si ex adultery</td>
+                    <td><button onclick="showImage('ex-adultery')">View</button></td>
+                </tr>
+                <tr>
+                    <td>New Direction</td>
+                    <td class="phrase-cell" data-text="Hanap ko si concubinage polygamy">Hanap ko si concubinage polygamy</td>
+                    <td><button onclick="showImage('concubinage-polygamy')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Moving On</td>
+                    <td class="phrase-cell" data-text="Iwan na si ex hanap ako ng iba">Iwan na si ex hanap ako ng iba</td>
+                    <td><button onclick="showImage('moving-on-new')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Legal Actions</td>
+                    <td class="phrase-cell" data-text="File nako ng divorce papers at annulment">File nako ng divorce papers at annulment</td>
+                    <td><button onclick="showImage('legal-actions')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Future Perspective</td>
+                    <td class="phrase-cell" data-text="Gusto ko maging babaero">Gusto ko maging babaero</td>
+                    <td><button onclick="showImage('future-perspective')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Multiple Partners</td>
+                    <td class="phrase-cell" data-text="Gusto ko ng maraming syota">Gusto ko ng maraming syota</td>
+                    <td><button onclick="showImage('multiple-partners')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Alternative Relationships</td>
+                    <td class="phrase-cell" data-text="Mahal ko si kabit">Mahal ko si kabit</td>
+                    <td><button onclick="showImage('alternative-relationships')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Emotional Healing</td>
+                    <td class="phrase-cell" data-text="50/50 utak Puso wasakin natin yan">50/50 utak Puso wasakin natin yan</td>
+                    <td><button onclick="showImage('emotional-healing')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Freedom Choice</td>
+                    <td class="phrase-cell" data-text="Malaya ka na mambabae sa love triangle">Malaya ka na mambabae sa love triangle</td>
+                    <td><button onclick="showImage('freedom-choice')">View</button></td>
+                </tr>
+                <tr>
+                    <td>Future Goals</td>
+                    <td class="phrase-cell" data-text="Sa edad 30 100 jowa ko">Sa edad 30 100 jowa ko</td>
+                    <td><button onclick="showImage('future-goals')">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Image containers for each phrase
+        const imageContainers = {};
+        
+        function showImage(type) {
+            // Hide any existing image containers
+            Object.values(imageContainers).forEach(container => {
+                container.style.display = 'none';
+            });
+            
+            // Create or get image container
+            if (!imageContainers[type]) {
+                const container = document.createElement('div');
+                container.className = 'image-container';
+                
+                const img = document.createElement('img');
+                img.src = `https://picsum.photos/seed/${type}/400/300.jpg`;
+                img.alt = type;
+                
+                container.appendChild(img);
+                document.body.appendChild(container);
+                imageContainers[type] = container;
+                
+                // Add click to hide
+                container.addEventListener('click', () => {
+                    container.style.display = 'none';
+                });
+            }
+            
+            // Show the image
+            imageContainers[type].style.display = 'flex';
+            
+            // Apply effects to the corresponding phrase cell
+            setTimeout(() => {
+                const cells = document.querySelectorAll('.phrase-cell');
+                cells.forEach(cell => {
+                    if (cell.dataset.text.includes(type.split('-')[0])) {
+                        cell.classList.add('glow-effect', 'color-change');
+                        
+                        // Speak the text
+                        speakText(cell.dataset.text);
+                        
+                        // Remove effects after 2 seconds
+                        setTimeout(() => {
+                            cell.classList.remove('glow-effect', 'color-change');
+                        }, 2000);
+                    }
+                });
+            }, 500);
+        }
+        
+        // Text-to-speech functionality
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Show voice indicator
+                const indicator = document.getElementById('voiceIndicator');
+                indicator.classList.add('active');
+                
+                utterance.onstart = () => {
+                    indicator.textContent = 'Speaking...';
+                };
+                
+                utterance.onend = () => {
+                    indicator.classList.remove('active');
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log('Speech synthesis not supported');
+            }
+        }
+        
+        // Initialize - add click listeners to phrase cells
+        document.querySelectorAll('.phrase-cell').forEach(cell => {
+            cell.addEventListener('click', () => {
+                speakText(cell.dataset.text);
+                cell.classList.add('glow-effect', 'color-change');
+                
+                setTimeout(() => {
+                    cell.classList.remove('glow-effect', 'color-change');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
